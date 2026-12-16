@@ -286,7 +286,7 @@
     line-height: 1.3;
     margin: 24px 0 14px;
   }
-  .badges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-bottom: 24px; }
+  .badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; padding-bottom: 24px; }
   .badge {
     display: flex; align-items: center; gap: 18px;
     background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
@@ -419,8 +419,17 @@
   </div>
 
   <section aria-labelledby="badges-title">
-    <h2 class="badges-title" id="badges-title">Abzeichen</h2>
+    <h2 class="badges-title" id="badges-title">Abzeichen und Zertifikate</h2>
     <div class="badges">
+
+      <a class="badge" href="zertifikate/datacamp-introduction-to-r.pdf" target="_blank" rel="noopener">
+        <svg class="badge-icon ill" viewBox="0 0 52 52" aria-hidden="true"><path d="M19 31.5 15.5 47l5.5-3 5 4.5"/><path d="M33 31.5 36.5 47l-5.5-3-5 4.5"/><circle class="f" cx="26" cy="20" r="15"/><circle class="soft" cx="26" cy="20" r="10.5"/><path d="M20 25.5h12M21.5 25.5v-4M26 25.5v-8M30.5 25.5v-6"/></svg>
+        <span class="badge-text">
+          <b>Introduction to R</b>
+          <small>DataCamp&nbsp;· April&nbsp;2026&nbsp;· 4&nbsp;Std.</small>
+          <span class="more">Zertifikat ansehen</span>
+        </span>
+      </a>
 
       <a class="badge" href="https://academy.claude.com/verify/0300bf1ab2e7ac4959012af6879f69b0" target="_blank" rel="noopener">
         <svg class="badge-icon ill" viewBox="0 0 52 52" aria-hidden="true"><path d="M19 31.5 15.5 47l5.5-3 5 4.5"/><path d="M33 31.5 36.5 47l-5.5-3-5 4.5"/><circle class="f" cx="26" cy="20" r="15"/><circle class="soft" cx="26" cy="20" r="10.5"/><path d="M21.5 16.5 18 20l3.5 3.5M30.5 16.5 34 20l-3.5 3.5M27.5 14.5l-3 11"/></svg>
