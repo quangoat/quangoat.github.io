@@ -3,533 +3,496 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quang Anh Tran · Projekte</title>
+<title>Quang Anh Tran, Projekte</title>
 <meta name="description" content="Projektportfolio von Quang Anh Tran, Student der Wirtschaftsinformatik an der HTW Berlin: Prozessautomatisierung, Webentwicklung, RPA und Spieleentwicklung.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B5D8A'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3EQT%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#e3d6bf">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23e3d6bf'/%3E%3Ccircle cx='30' cy='30' r='13' fill='none' stroke='%23cd6a43' stroke-width='10'/%3E%3Cpath d='M37 38l10 10' stroke='%23cd6a43' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="schrift/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="js/three.module.min.js">
+<script>document.documentElement.classList.add('js');</script>
 <style>
-  :root {
-    --bg: #FAFAF8;
-    --surface: #FFFFFF;
-    --text: #1C1C1C;
-    --muted: #6A6A6A;
-    --line: #E4E4E0;
-    --accent: #2B5D8A;
-    --accent-soft: #EAF1F7;
-    --ill-line: #2B5D8A;
-    --ill-fill: #FFFFFF;
-    --tag-bg: #F1F1EE;
-    --shadow: 0 10px 30px rgba(20, 30, 40, .10);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #141516;
-      --surface: #1C1E20;
-      --text: #ECECEA;
-      --muted: #A3A3A0;
-      --line: #2E3134;
-      --accent: #7FB0DA;
-      --accent-soft: #1E2A35;
-      --ill-line: #7FB0DA;
-      --ill-fill: #23313D;
-      --tag-bg: #26292C;
-      --shadow: 0 10px 30px rgba(0, 0, 0, .45);
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #141516;
-    --surface: #1C1E20;
-    --text: #ECECEA;
-    --muted: #A3A3A0;
-    --line: #2E3134;
-    --accent: #7FB0DA;
-    --accent-soft: #1E2A35;
-    --ill-line: #7FB0DA;
-    --ill-fill: #23313D;
-    --tag-bg: #26292C;
-    --shadow: 0 10px 30px rgba(0, 0, 0, .45);
-  }
+@font-face { font-family: Onest; src: url(schrift/onest.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Unbounded; src: url(schrift/unbounded.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+:root {
+  color-scheme: light;
+  --grund: #e3d6bf;      /* Hintergrund: Sand */
+  --frei: #2b251b;       /* Text direkt auf dem Hintergrund */
+  --ton: #8a7350;        /* Linien und Balken in den Karten */
+  --akzent: #cd6a43;     /* Terrakotta, auch für die Objekte */
+  --akzent-hell: #da8261;
+  --tinte: #1b2326;
+  --text: #434c50;
+  --leise: #6b7579;
+  --linie: #e6e8e6;
+  --flaeche: #f4f5f3;
+  --kopf: Unbounded, "Arial Black", Arial, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--grund); scrollbar-gutter: stable; scrollbar-color: color-mix(in srgb, var(--frei) 50%, transparent) transparent; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--text); font: 400 17px/1.55 Onest, "Helvetica Neue", Arial, sans-serif; overflow-x: clip; }
+body.locked { overflow: hidden; }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--tinte); outline-offset: 3px; }
+.start :focus-visible, .kontakt :focus-visible { outline-color: var(--frei); }
+h1, h2, h3 { font-family: var(--kopf); text-wrap: balance; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sprung { position: absolute; left: 24px; top: -80px; z-index: 5; background: #fff; color: var(--tinte); padding: 10px 16px; border-radius: 10px; }
+.sprung:focus { top: 12px; }
 
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "Raleway", "Helvetica Neue", Arial, sans-serif;
-    font-weight: 500;
-    font-size: 15.5px;
-    line-height: 1.6;
-  }
-  body.locked { overflow: hidden; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#objekte { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; display: block; pointer-events: none; opacity: 0; transition: opacity .5s; }
+.bereit #objekte { opacity: 1; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
 
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+/* Start */
+.start { min-height: 100vh; min-height: 100svh; display: grid; grid-template: auto 1fr auto / minmax(0, 1.15fr) minmax(0, .85fr); column-gap: 20px; padding-block: 22px 26px; color: var(--frei); }
+.menue { grid-column: 1 / -1; display: flex; gap: 6px 28px; flex-wrap: wrap; font-weight: 550; }
+.menue a { text-decoration: none; padding: 10px 0; }
+.menue a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.vorstellung { align-self: center; padding: 24px 0; }
+.name { font-size: clamp(42px, 6.8vw, 96px); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; margin: 0; }
+.name span { display: block; }
+.intro { max-width: 44ch; margin: 28px 0 0; font-size: 19px; }
+.kontakte { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.knopf { display: inline-flex; align-items: center; min-height: 50px; padding: 10px 24px; border-radius: 14px; background: #fff; color: var(--tinte); text-decoration: none; font-weight: 600; }
+.knopf:hover { background: #eceeea; }
+.knopf.voll { background: var(--tinte); color: #fff; }
+.knopf.voll:hover { background: #333e42; }
+.start .platz { align-self: center; height: min(72vh, 600px); }
+.weiter { grid-column: 1; align-self: end; margin: 0; font-size: 15px; }
 
-  /* Kopfbereich */
-  header.top { padding: 72px 0 40px; }
-  .name {
-    font-family: "Lato", sans-serif;
-    font-size: clamp(44px, 8vw, 76px);
-    line-height: 1;
-    margin: 0;
-    letter-spacing: .3px;
-  }
-  .name .first { font-weight: 100; }
-  .name .last { font-weight: 300; }
-  .intro { max-width: 62ch; margin: 22px 0 0; font-size: 17.5px; line-height: 1.6; }
-  .contact { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 14px; font-weight: 600; }
+/* Projekte: Widgets auf der einen Seite, das 3D-Objekt auf der anderen */
+.projekt { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 28px; padding-block: 11vh; }
+.projekt:nth-of-type(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.projekt:nth-of-type(even) .platz { order: -1; }
+.stapel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-content: start; }
+.stapel .ganz { grid-column: 1 / -1; }
 
-  /* Projekte als BPMN-Prozess */
-  .flow-wrap { margin-top: 48px; }
-  .flow { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; color: var(--text); }
-  .flow li { display: flex; align-items: center; flex: 1 1 auto; }
-  .flow li:first-child { flex: 0 0 auto; }
-  .seq { flex: 1 1 auto; min-width: 22px; height: 2px; background: currentColor; position: relative; margin-right: 8px; }
-  .seq::after {
-    content: ""; position: absolute; right: -8px; top: 50%; transform: translateY(-50%);
-    border-style: solid; border-width: 5px 0 5px 9px; border-color: transparent transparent transparent currentColor;
-  }
-  .event {
-    position: relative; flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%;
-    border: 2px solid currentColor; background: var(--surface);
-  }
-  .task {
-    position: relative; flex: 0 0 auto; width: clamp(142px, 13.5vw, 156px); min-height: 66px;
-    display: flex; flex-direction: column; justify-content: center; text-align: center;
-    padding: 9px 10px; border: 2px solid currentColor; border-radius: 10px;
-    background: var(--surface); color: var(--text); line-height: 1.25;
-  }
-  .task b { font-family: "Lato", sans-serif; font-weight: 700; font-size: 15px; }
-  .task small { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
-  .task:hover, .task:focus-visible { text-decoration: none; border-color: var(--accent); background: var(--accent-soft); }
-  .task:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-  .end { display: flex; align-items: center; gap: 12px; color: var(--text); flex: 0 0 auto; }
-  .end:hover, .end:focus-visible { text-decoration: none; }
-  .end:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
-  .end .event { width: 42px; height: 42px; border-width: 5px; display: grid; place-items: center; }
-  .end .event svg { width: 18px; height: 18px; fill: currentColor; }
-  .end .flap { fill: none; stroke: var(--surface); stroke-width: 1.8; stroke-linejoin: round; }
-  .end-label { line-height: 1.3; white-space: nowrap; }
-  .end-label b { display: block; font-family: "Lato", sans-serif; font-weight: 700; font-size: 15px; }
-  .end-label span { font-size: 13.5px; color: var(--accent); font-weight: 600; }
-  .end:hover .end-label span { text-decoration: underline; text-underline-offset: 3px; }
-  .flow-note { margin: 16px 0 0; font-size: 13.5px; color: var(--muted); }
+.widget { position: relative; display: block; border-radius: 22px; background: #fff; padding: 22px 26px 24px; color: var(--text); text-decoration: none; }
+.widget h3, .widget .gross { margin: 0; color: var(--tinte); }
+.widget h3 { font-size: 17px; line-height: 1.3; font-weight: 650; letter-spacing: -.01em; }
+.widget p { margin: 8px 0 0; font-size: 16px; line-height: 1.5; }
+.widget .gross { font-family: var(--kopf); font-size: 46px; line-height: 1; font-weight: 700; letter-spacing: -.04em; }
+.widget .gross + p { margin-top: 12px; }
+.haupt { padding: 0; overflow: hidden; border-radius: 30px; display: flex; flex-direction: column; }
+.haupt .inhalt { padding: 24px 32px 30px; }
+.haupt h2 { font-size: clamp(24px, 2.7vw, 36px); line-height: 1.12; font-weight: 700; letter-spacing: -.03em; margin: 0; color: var(--tinte); }
+.haupt .wann { margin: 0 0 8px; color: var(--leise); font-size: 15px; }
+.haupt .teaser { font-size: 17px; margin: 12px 0 0; max-width: 58ch; }
+.oeffnen { color: var(--tinte); font-weight: 650; text-decoration: underline; text-decoration-color: var(--akzent); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.haupt .oeffnen { display: inline-block; margin-top: 18px; }
+a.widget:hover .oeffnen { text-decoration-color: currentColor; }
+.collage { flex: 1; min-height: 250px; display: grid; grid-template: 1fr 1fr / 2fr 1fr; gap: 4px; background: #fff; border-bottom: 4px solid #fff; }
+.collage > * { overflow: hidden; position: relative; background: var(--flaeche); }
+.collage > :first-child { grid-row: 1 / span 2; }
+.collage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.collage img.rechts { object-position: 78% center; }
+.collage img.links { object-position: left center; }
 
-  /* Einmaliger Token-Durchlauf beim Laden, wie in einer Prozess-Engine */
-  .token::before {
-    content: ""; position: absolute; top: -7px; left: -7px; width: 14px; height: 14px; border-radius: 50%;
-    background: var(--accent); box-shadow: 0 0 0 3px var(--bg); opacity: 0;
-  }
-  .flow .token { animation: visit .62s ease-in-out both; animation-delay: calc(.4s + var(--i) * .38s); }
-  .flow .token::before { animation: blip .62s ease-in-out both; animation-delay: inherit; }
-  .flow .end .event, .flow .end .flap { animation: arrive .5s ease-out forwards; animation-delay: calc(.4s + 5 * .38s); }
-  .flow .end .flap { animation-name: flap; }
-  @keyframes visit { 45% { border-color: var(--accent); background: var(--accent-soft); } }
-  @keyframes blip { 15%, 70% { opacity: 1; } 100% { opacity: 0; } }
-  @keyframes arrive { to { border-color: var(--accent); background: var(--accent); color: var(--surface); } }
-  @keyframes flap { to { stroke: var(--accent); } }
-  @media (prefers-reduced-motion: reduce) {
-    .flow .token, .flow .token::before { animation: none; }
-    .flow .end .event { animation: none; border-color: var(--accent); background: var(--accent); color: var(--surface); }
-    .flow .end .flap { animation: none; stroke: var(--accent); }
-  }
+.widget.tun { background: var(--akzent); color: #2c1209; }
+.widget.tun h3 { color: #1f0d06; font-size: 20px; }
+.widget.tun:hover { background: var(--akzent-hell); }
+.balken { height: 14px; margin: 16px 0 10px; border-radius: 7px; background: var(--linie); overflow: hidden; }
+.balken i { display: block; height: 100%; width: 93.9%; background: var(--ton); }
+.verweise { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; }
+.verweise a { padding: 8px 0; font-weight: 600; color: var(--tinte); }
 
-  @media (max-width: 1020px) {
-    .flow { flex-direction: column; align-items: center; }
-    .flow li { flex-direction: column; flex: 0 0 auto; width: 100%; }
-    .seq { flex: 0 0 auto; width: 2px; height: 22px; min-width: 0; margin: 0 0 9px; }
-    .seq::after { right: auto; left: 50%; top: auto; bottom: -8px; transform: translateX(-50%); border-width: 9px 5px 0 5px; border-color: currentColor transparent transparent transparent; }
-    .task { width: min(100%, 320px); min-height: 0; }
-    .end { flex-direction: column; text-align: center; gap: 8px; }
-    .end-label { white-space: normal; }
-    .flow-note { text-align: center; }
-  }
+/* Kleiner BPMN-Ablauf */
+.ablauf { list-style: none; display: flex; align-items: center; margin: 14px 0 0; padding: 0; }
+.ablauf li { display: flex; align-items: center; flex: 0 1 auto; font-size: 14px; line-height: 1.2; }
+.ablauf li + li::before { content: ""; flex: none; width: 16px; height: 2px; background: var(--ton); }
+.ablauf b { font-weight: 600; border: 2px solid var(--ton); border-radius: 9px; padding: 9px; color: var(--tinte); background: #fff; position: relative; z-index: 1; }
+.ablauf i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--ton); flex: none; }
+.ablauf li:last-child i { border-width: 5px; }
 
-  /* Illustrationen */
-  .ill { width: 100%; height: 100%; display: block; fill: none; stroke: var(--ill-line); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .ill .f { fill: var(--ill-fill); }
-  .ill .soft { opacity: .55; }
-  .ill .solid { fill: var(--ill-line); stroke: none; }
+/* Zertifikate */
+.bereich { font-size: clamp(28px, 4.1vw, 54px); line-height: 1.06; letter-spacing: -.035em; font-weight: 700; margin: 0; max-width: 15ch; color: var(--frei); }
+.zertifikate .stapel { grid-template-columns: minmax(0, 1fr); align-content: center; min-height: 70vh; }
+.zertifikate .bereich { margin-bottom: 20px; }
+.zertifikate .widget { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 20px; }
 
-  /* Raster */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    padding-bottom: 24px;
-  }
-  .card {
-    display: flex;
-    flex-direction: column;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    overflow: hidden;
-    color: inherit;
-    transition: border-color .15s ease;
-  }
-  .card:hover, .card:focus-visible { text-decoration: none; border-color: var(--accent); }
-  .card:hover .more { text-decoration: underline; text-underline-offset: 3px; }
-  .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .cover {
-    aspect-ratio: 1376 / 640;
-    background: var(--accent-soft);
-    border-bottom: 1px solid var(--line);
-    overflow: hidden;
-    line-height: 0;
-  }
-  .collage { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; background: #000; }
-  .collage > * { overflow: hidden; min-height: 0; }
-  .collage > :first-child { grid-row: 1 / span 2; }
-  .collage img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .collage img.pos-right { object-position: 78% center; }
-  .collage img.pos-left { object-position: left center; }
-  .collage.light { background: var(--line); }
+/* Kontakt */
+.kontakt { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; padding-top: 10vh; color: var(--frei); }
+.kontakt .platz { width: min(100%, 460px); height: min(46vh, 420px); }
+.kontakt h2 { margin: 2vh auto 0; max-width: 19ch; }
+.kontakt p { margin: 18px auto 0; max-width: 52ch; font-size: 18px; }
+.kontakt .kontakte { justify-content: center; }
+footer.wrap { padding-block: 7vh 28px; color: var(--frei); font-size: 14px; text-align: center; }
 
-  .body { display: flex; flex-direction: column; flex: 1; padding: 20px 24px 20px; }
-  .meta { font-size: 13px; color: var(--muted); margin: 0 0 4px; }
-  .card h3 {
-    font-family: "Lato", sans-serif;
-    font-weight: 700;
-    font-size: 20px;
-    line-height: 1.3;
-    margin: 0 0 8px;
-  }
-  .card p.teaser { margin: 0; }
-  .foot { margin-top: auto; padding-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-  .tags li {
-    background: var(--tag-bg);
-    border-radius: 6px;
-    padding: 2px 9px;
-    font-size: 12.5px;
-    font-weight: 600;
-  }
-  .more { color: var(--accent); font-weight: 600; font-size: 14.5px; white-space: nowrap; }
+/* Aufklappen: Die Höhe wächst weich mit, der Inhalt kommt Zeile für Zeile nach */
+.pfeil { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.fach > .innen { overflow: hidden; }
+.mehr { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 18px; padding: 10px 16px 10px 22px; border: 0; border-radius: 14px; background: var(--tinte); color: #fff; font: 600 16px/1.2 Onest, Arial, sans-serif; cursor: pointer; }
+.mehr:hover { background: #333e42; }
+.mehr-text { display: grid; overflow: hidden; text-align: left; }
+.mehr-text > span { grid-area: 1 / 1; }
+.mehr-text > span + span { visibility: hidden; }
+.mehr[aria-expanded=true] .mehr-text > span { visibility: hidden; }
+.mehr[aria-expanded=true] .mehr-text > span + span { visibility: visible; }
+.details > .innen { padding: 0 32px; }
+.reihe { border-top: 1.5px solid var(--linie); }
+.reihe:last-child { margin-bottom: 20px; border-bottom: 1.5px solid var(--linie); }
+.reihe h3 { margin: 0; }
+.zeile { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 60px; padding: 14px 6px 14px 0; border: 0; background: none; color: var(--tinte); font: 650 17px/1.3 var(--kopf); letter-spacing: -.01em; text-align: left; cursor: pointer; }
+.zeile .pfeil { padding: 3px; width: 32px; height: 32px; border-radius: 50%; background: var(--flaeche); }
+.zeile[aria-expanded=true] .pfeil { background: var(--akzent); color: #1f0d06; }
+.reihe .innen > :last-child { margin-bottom: 24px; }
+.reihe p { margin: 0 0 12px; font-size: 16.5px; }
+.reihe strong { color: var(--tinte); font-weight: 650; }
+.reihe ul.points { margin: 0; padding-left: 20px; }
+.reihe ul.points li { margin: 7px 0; }
+.reihe ul.points li::marker { color: var(--ton); }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 2px 0 14px; padding: 0; list-style: none; }
+.tags li { background: var(--flaeche); color: var(--tinte); border-radius: 8px; padding: 5px 12px; font-size: 14.5px; font-weight: 550; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 600; color: var(--tinte); }
+.links a { padding: 6px 0; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 2px 0 10px; }
+.gallery a { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--linie); background: #000; line-height: 0; cursor: zoom-in; }
+.gallery a:first-child, .gallery a.wide { grid-column: 1 / -1; }
+.gallery a.light { background: #fff; }
+.gallery a.tall { position: relative; grid-row: span 2; background: #eef1e8; }
+.gallery a.tall img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.gallery img { width: 100%; height: auto; display: block; }
+.reihe .gallery-note { font-size: 14px; color: var(--leise); }
+@media (scripting: enabled) {
+  .fach { display: grid; grid-template-rows: 0fr; visibility: hidden; }
+  .fach.offen { grid-template-rows: 1fr; visibility: visible; }
+}
 
-  /* Detailansicht */
-  dialog.detail {
-    width: min(780px, calc(100% - 24px));
-    max-height: calc(100dvh - 32px);
-    padding: 0;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    background: var(--surface);
-    color: var(--text);
-    overflow: auto;
-    overscroll-behavior: contain;
-  }
-  dialog.detail::backdrop { background: rgba(10, 12, 14, .55); backdrop-filter: blur(3px); }
-  dialog.detail[open] { animation: pop .2s ease-out; }
-  @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) {
-    dialog.detail[open] { animation: none; }
-    .card { transition: none; }
-  }
-  .close {
-    position: sticky; top: 12px; float: right;
-    margin: 12px 12px -48px 0;
-    width: 36px; height: 36px; border-radius: 50%;
-    border: 0; cursor: pointer; z-index: 2;
-    background: rgba(0, 0, 0, .6); color: #fff;
-    font-size: 22px; line-height: 36px; text-align: center;
-  }
-  .close:hover { background: rgba(0, 0, 0, .8); }
-  .close:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .detail .cover { border-bottom: 1px solid var(--line); }
-  .detail-body { padding: 24px 30px 30px; }
-  .detail h2 {
-    font-family: "Lato", sans-serif;
-    font-weight: 700;
-    font-size: 26px;
-    line-height: 1.25;
-    margin: 0 0 10px;
-  }
-  .detail .lead { font-size: 16.5px; margin: 0 0 6px; }
-  .detail h4 {
-    font-family: "Lato", sans-serif;
-    font-weight: 700;
-    font-size: 17px;
-    color: var(--text);
-    margin: 28px 0 8px;
-  }
-  .detail p { margin: 0 0 10px; }
-  .detail ul.points { margin: 0; padding-left: 20px; }
-  .detail ul.points li { margin: 5px 0; }
-  .detail .tags { margin-top: 26px; }
-  .detail .play {
-    display: inline-flex; align-items: center; gap: 8px; margin: 14px 0 2px;
-    font-family: "Lato", sans-serif; font-weight: 700; font-size: 15px; letter-spacing: .2px;
-    color: #fff; background: #2B5D8A; border-radius: 999px; padding: 9px 20px;
-  }
-  .detail .play:hover, .detail .play:focus-visible { background: #336d9f; text-decoration: none; }
-  .detail .links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 16px; font-weight: 600; }
-  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
-  .gallery a { display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #000; line-height: 0; }
-  .gallery a:first-child, .gallery a.wide { grid-column: 1 / -1; }
-  .gallery a.light { background: #fff; }
-  .gallery a.tall { position: relative; grid-row: span 2; background: #EEF1E8; }
-  .gallery a.tall img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-  .gallery img { width: 100%; height: auto; display: block; }
-  .gallery-note { font-size: 13px; color: var(--muted); margin-top: 8px !important; }
+/* Aufklappliste im Menü */
+.liste { position: relative; z-index: 4; }
+.listenknopf { display: inline-flex; align-items: center; gap: 4px; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.listenknopf .pfeil { width: 20px; height: 20px; }
+.listenknopf[aria-expanded=true] .pfeil, .mehr[aria-expanded=true] .pfeil, .zeile[aria-expanded=true] .pfeil { transform: rotate(180deg); }
+.ausklapp { position: absolute; left: -14px; top: calc(100% + 4px); width: min(350px, calc(100vw - 32px)); padding: 8px; border-radius: 20px; background: #fff; color: var(--text); transform-origin: 40px 0; visibility: hidden; opacity: 0; }
+.offen > .ausklapp { visibility: visible; opacity: 1; }
+.menue .ausklapp a { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 13px 14px; border-radius: 13px; text-decoration: none; font-weight: 400; font-size: 15px; }
+.ausklapp b { color: var(--tinte); font-weight: 650; font-size: 16px; }
+.menue .ausklapp a:hover, .ausklapp a:focus-visible { background: var(--flaeche); text-decoration: none; }
+.start .ausklapp :focus-visible { outline-color: var(--tinte); outline-offset: -3px; }
 
-  /* Abzeichen */
-  .badges-title {
-    font-family: "Lato", sans-serif;
-    font-weight: 700;
-    font-size: 22px;
-    line-height: 1.3;
-    margin: 24px 0 14px;
-  }
-  .badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; padding-bottom: 24px; }
-  .badge {
-    display: flex; align-items: center; gap: 18px;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-    padding: 18px 22px; color: inherit; transition: border-color .15s ease;
-  }
-  .badge:hover, .badge:focus-visible { text-decoration: none; border-color: var(--accent); }
-  .badge:hover .more { text-decoration: underline; text-underline-offset: 3px; }
-  .badge:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .badge-icon { flex: 0 0 auto; width: 52px; height: 52px; }
-  .badge-text { display: flex; flex-direction: column; min-width: 0; }
-  .badge-text b { font-family: "Lato", sans-serif; font-weight: 700; font-size: 17px; line-height: 1.3; }
-  .badge-text small { font-size: 13px; color: var(--muted); margin: 2px 0 6px; }
-  .badge-text .more { font-size: 14px; }
+/* Bilder in groß */
+dialog.gross-bild { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 24px 84px; border: 0; background: none; color: #fff; overflow: hidden; }
+dialog.gross-bild[open] { display: grid; place-items: center; }
+dialog.gross-bild::backdrop { background: rgba(20, 28, 30, .86); }
+.gross-bild figure { margin: 0; display: grid; justify-items: center; gap: 14px; }
+.gross-bild img { display: block; max-width: 100%; max-height: calc(100dvh - 130px); width: auto; height: auto; border-radius: 14px; background: #fff; }
+.gross-bild figcaption { max-width: 70ch; text-align: center; font-size: 15px; }
+.close, .blaettern { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--tinte); cursor: pointer; z-index: 2; }
+.close { top: 18px; right: 18px; font: 400 26px/1 Onest, sans-serif; }
+.blaettern { top: calc(50% - 24px); } .zurueck { left: 18px; } .vor { right: 18px; }
+.blaettern svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.gross-bild button:hover { background: var(--akzent-hell); }
+.gross-bild :focus-visible { outline-color: var(--akzent); }
 
-  footer { padding: 28px 0 48px; color: var(--muted); font-size: 13px; }
+.zeile:focus-visible, .gallery a:focus-visible, .links a:focus-visible { outline-offset: -3px; }
 
-  @media (max-width: 760px) {
-    header.top { padding: 48px 0 32px; }
-    .intro { font-size: 16.5px; }
-    .grid { grid-template-columns: 1fr; gap: 18px; }
-    .badges { grid-template-columns: 1fr; gap: 14px; }
-    .body { padding: 18px 18px 18px; }
-    .detail-body { padding: 20px 20px 24px; }
-    .detail h2 { font-size: 22px; }
+/* 3D-Objekte lassen sich anfassen */
+.js .platz { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.js .platz.gegriffen { cursor: grabbing; }
+.projekt, .zertifikate, .kontakt { scroll-margin-top: 0; }
+
+/* Bewegung: nur Dinge, die auf Scrollen, Zeigen oder Klicken antworten */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .js .widget { opacity: 0; }
+  .js .widget.auf { opacity: 1; animation: aufsteigen .7s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--n, 0) * 70ms); transition: transform .35s cubic-bezier(.2, .9, .3, 1.3), background-color .2s; }
+  @keyframes aufsteigen { from { opacity: 0; transform: translate3d(0, 40px, 0) scale(.96); } }
+  @media (hover: hover) {
+    a.widget:hover { transform: translateY(-5px); }
+    .knopf:hover, .mehr:hover { transform: translateY(-3px); }
+    .zeile:hover span { transform: translateX(7px); }
+    .zeile:hover .pfeil { background: var(--linie); } .zeile[aria-expanded=true]:hover .pfeil { background: var(--akzent-hell); }
+    .gallery a:hover img { transform: scale(1.04); }
+    .haupt .collage > div:hover img { transform: scale(1.05); }
   }
+  a.widget:active { transform: scale(.975); }
+  .knopf, .mehr { transition: transform .3s cubic-bezier(.2, .9, .3, 1.4), background-color .2s; }
+  .knopf:active, .mehr:active { transform: scale(.95); }
+  .pfeil { transition: transform .45s cubic-bezier(.3, 1.5, .5, 1), background-color .25s, color .25s; }
+  .zeile span { transition: transform .35s cubic-bezier(.2, .9, .3, 1.2); }
+
+  .mehr-text > span { transition: transform .4s cubic-bezier(.3, 1.1, .4, 1), visibility .4s; }
+  .mehr-text > span + span { transform: translateY(130%); }
+  .mehr[aria-expanded=true] .mehr-text > span { transform: translateY(-130%); }
+  .mehr[aria-expanded=true] .mehr-text > span + span { transform: none; }
+
+  .fach { transition: grid-template-rows .55s cubic-bezier(.25, .9, .25, 1), visibility 0s .55s; }
+  .fach.offen { transition: grid-template-rows .55s cubic-bezier(.25, .9, .25, 1), visibility 0s; }
+  .fach .kommt { opacity: 0; transform: translateY(16px); transition: opacity .2s, transform .2s; }
+  .fach.offen > .innen .kommt.da { opacity: 1; transform: none; transition: opacity .45s ease-out, transform .55s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(90ms + var(--k, 0) * 45ms); }
+
+  .ausklapp { transform: translateY(-10px) scale(.94); transition: opacity .16s, transform .2s, visibility 0s .2s; }
+  .offen > .ausklapp { transform: none; transition: opacity .2s, transform .42s cubic-bezier(.2, 1.25, .4, 1), visibility 0s; }
+  .ausklapp a { opacity: 0; transform: translateX(-12px); transition: opacity .15s, transform .15s, background-color .15s; }
+  .offen > .ausklapp a { opacity: 1; transform: none; transition: opacity .3s, transform .45s cubic-bezier(.2, .9, .3, 1.2), background-color .15s; transition-delay: calc(60ms + var(--k, 0) * 45ms), calc(60ms + var(--k, 0) * 45ms), 0s; }
+
+  .gallery a { overflow: hidden; } .gallery img { transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .haupt .collage img { transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+  .balken i { transform: scaleX(0); transform-origin: left; } .auf .balken i { transform: none; transition: transform 1.3s cubic-bezier(.2, .8, .2, 1) .5s; }
+  .ablauf { position: relative; } .ablauf::after { content: ""; position: absolute; left: 3px; top: calc(50% - 7px); width: 14px; height: 14px; border-radius: 50%; background: var(--akzent); opacity: 0; }
+  .auf .ablauf::after { animation: marke 2.6s cubic-bezier(.5, 0, .5, 1) .8s; } .widget:hover .ablauf::after { animation: marke 2.6s cubic-bezier(.5, 0, .5, 1) infinite; }
+  @keyframes marke { 0% { left: 3px; opacity: 0; } 8%, 88% { opacity: 1; } 100% { left: calc(100% - 17px); opacity: 0; } }
+  dialog.gross-bild[open]::backdrop { animation: blende .3s; } @keyframes blende { from { opacity: 0; } }
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: none) { .widget { opacity: 1; } .balken i { transform: none; } }
+
+@media (max-width: 899.98px) {
+  .projekt, .projekt:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); padding-block: 4vh; }
+  .projekt .platz, .projekt:nth-of-type(even) .platz { order: -1; height: min(78vw, 420px); }
+  .zertifikate .stapel { min-height: 0; }
+}
+@media (max-width: 700px) {
+  .wrap { padding: 0 16px; }
+  .start { grid-template: auto auto 1fr auto / minmax(0, 1fr); padding-block: 12px 18px; }
+  .start .platz { grid-row: 2; height: min(78vw, 37svh); }
+  .vorstellung { grid-row: 3; align-self: end; padding: 14px 0 16px; }
+  .name { font-size: clamp(38px, 12.4vw, 66px); }
+  .intro { font-size: 17px; margin-top: 18px; }
+  .kontakte { margin-top: 20px; }
+  .knopf { flex: 1; justify-content: center; } .knopf.voll { flex-basis: 100%; }
+  .weiter { display: none; }
+  .stapel { gap: 12px; }
+  .widget { padding: 18px 18px 20px; } .haupt { padding: 0; border-radius: 26px; } .haupt .inhalt { padding: 20px 22px 26px; }
+  .widget h3 { font-size: 16px; } .widget.tun h3 { font-size: 18px; } .widget .gross { font-size: 36px; }
+  .collage { min-height: 200px; }
+  .zertifikate .widget { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .kontakt { min-height: 0; } .kontakt .platz { height: 70vw; } .kontakt .kontakte { width: 100%; }
+  .details > .innen { padding: 0 22px; } .zeile { font-size: 15.5px; min-height: 58px; }
+  .menue { gap: 6px 20px; }
+  dialog.gross-bild { padding: 76px 12px 86px; } .gross-bild img { max-height: calc(100dvh - 250px); } .blaettern { top: auto; bottom: 22px; } .zurueck { left: calc(50% - 58px); } .vor { right: calc(50% - 58px); }
+}
 </style>
 </head>
 <body>
+<canvas id="objekte" aria-hidden="true"></canvas>
+<a class="sprung" href="#projekte">Direkt zu den Projekten</a>
 
-<header class="top">
-  <div class="wrap">
-    <h1 class="name"><span class="first">Quang Anh</span> <span class="last">Tran</span></h1>
-    <p class="intro">Ich studiere Wirtschaftsinformatik an der HTW Berlin. Hier zeige ich Projekte aus Schule und Studium, von einem Spiel in Java bis zur Prozessautomatisierung mit Camunda und UiPath.</p>
-    <div class="contact">
-      <a href="mailto:quanganhtran6034@gmail.com">quanganhtran6034@gmail.com</a>
-      <a href="https://github.com/quangoat">GitHub</a>
-      <a href="https://www.linkedin.com/in/quang-anh-tran-645819397">LinkedIn</a>
+<header class="wrap start">
+  <nav class="menue" aria-label="Seite">
+    <div class="liste">
+      <button type="button" class="listenknopf" aria-expanded="false" aria-controls="projektliste">Projekte <svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
+      <div class="ausklapp" id="projektliste">
+        <a href="#projekt-dathedungeon"><b>DatheDungeon</b><span>Spiel in Java</span></a>
+        <a href="#projekt-travel-agent"><b>Travel-Agent</b><span>Projektmanagement</span></a>
+        <a href="#projekt-gym-tracker"><b>Gym-Tracker</b><span>Webanwendung</span></a>
+        <a href="#projekt-packtotheroots"><b>PackToTheRoots</b><span>Automatisierung</span></a>
+      </div>
     </div>
-
-    <nav class="flow-wrap" aria-label="Projekte in zeitlicher Reihenfolge">
-      <ol class="flow">
-        <li><span class="event token" style="--i:0" aria-hidden="true"></span></li>
-        <li><span class="seq" aria-hidden="true"></span><a class="task token" style="--i:1" href="#dathedungeon"><b>DatheDungeon</b><small>11. Klasse</small></a></li>
-        <li><span class="seq" aria-hidden="true"></span><a class="task token" style="--i:2" href="#travel-agent"><b>Travel-Agent</b><small>WiSe 2025/26</small></a></li>
-        <li><span class="seq" aria-hidden="true"></span><a class="task token" style="--i:3" href="#gym-tracker"><b>Gym-Tracker</b><small>SoSe 2026</small></a></li>
-        <li><span class="seq" aria-hidden="true"></span><a class="task token" style="--i:4" href="#packtotheroots"><b>PackToTheRoots</b><small>SoSe 2026</small></a></li>
-        <li><span class="seq" aria-hidden="true"></span><a class="end" href="mailto:quanganhtran6034@gmail.com?subject=Pflichtpraktikum"><span class="event" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5" rx="1.2"/><path class="flap" d="M3.6 7 12 13.2 20.4 7"/></svg></span><span class="end-label"><b>Pflichtpraktikum<br>ab 1.&nbsp;Dezember&nbsp;2026</b><span>Schreib mir</span></span></a></li>
-      </ol>
-      <p class="flow-note">Meine Projekte als BPMN-Prozess. Ein Klick auf einen Schritt öffnet die Details.</p>
-    </nav>
+    <a href="#zertifikate">Zertifikate</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+  <div class="vorstellung">
+    <h1 class="name"><span>Quang</span> <span>Anh Tran</span></h1>
+    <p class="intro">Ich studiere Wirtschaftsinformatik an der HTW Berlin. Hier zeige ich Projekte aus Schule und Studium, von einem Spiel in Java bis zur Prozessautomatisierung mit Camunda und UiPath.</p>
+    <div class="kontakte">
+      <a class="knopf voll" href="mailto:quanganhtran6034@gmail.com">E-Mail schreiben</a>
+      <a class="knopf" href="https://github.com/quangoat">GitHub</a>
+      <a class="knopf" href="https://www.linkedin.com/in/quang-anh-tran-645819397">LinkedIn</a>
+    </div>
   </div>
+  <div class="platz" data-objekt="q" aria-hidden="true"></div>
+  <p class="weiter">Die Objekte kannst du anfassen und drehen.</p>
 </header>
 
 <main class="wrap">
+  <div id="projekte">
   <h2 class="sr-only">Projekte</h2>
-  <div class="grid">
 
-    <!-- Kachel 1: DatheDungeon -->
-    <a class="card" href="#dathedungeon" aria-label="Details: DatheDungeon">
-      <div class="cover collage" aria-hidden="true">
-        <div><img class="pos-right" src="img/dathedungeon-kampf.webp" width="1376" height="640" alt=""></div>
+  <section class="projekt" id="projekt-dathedungeon" aria-label="DatheDungeon">
+    <div class="stapel">
+    <div class="widget haupt ganz" id="dathedungeon">
+      <div class="collage" aria-hidden="true">
+        <div><img class="rechts" src="img/dathedungeon-kampf.webp" width="1376" height="640" alt=""></div>
         <div><img src="img/dathedungeon-dialog.webp" width="1376" height="640" alt=""></div>
         <div><img src="img/dathedungeon-start.webp" width="1376" height="640" alt=""></div>
       </div>
-      <div class="body">
-        <p class="meta">11. Klasse, Dathe-Gymnasium, Team aus 7</p>
-        <h3>DatheDungeon: Dungeon Crawler in Java</h3>
-        <p class="teaser">Ein 2D-Spiel, in dem man sich Raum für Raum durch die nachgebaute Schule kämpft. Direkt im Browser spielbar.</p>
-        <div class="foot">
-          <ul class="tags"><li>Java</li><li>Java Swing</li><li>Pixel Art</li></ul>
-          <span class="more">Details ansehen</span>
-        </div>
+      <div class="inhalt">
+        <p class="wann">11. Klasse, Dathe-Gymnasium, Team aus 7</p>
+        <h2>DatheDungeon</h2>
+        <p class="teaser">Ein 2D-Spiel in Java, in dem man sich Raum für Raum durch die nachgebaute Schule kämpft.</p>
+        <button type="button" class="mehr" aria-expanded="false" aria-controls="dathedungeon-details"><span class="mehr-text"><span>Details ansehen</span><span aria-hidden="true">Details schließen</span></span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
       </div>
-    </a>
-
-    <!-- Kachel 2: Travel-Agent -->
-    <a class="card" href="#travel-agent" aria-label="Details: KI-gestützter Travel-Agent">
-      <div class="cover collage light" aria-hidden="true">
-        <div><img class="pos-left" src="img/travel-mockups.webp" width="1821" height="1002" alt=""></div>
-        <div><img src="img/travel-psp.webp" width="1200" height="1000" alt=""></div>
-        <div><img src="img/travel-zeitplan.webp" width="2000" height="1153" alt="" style="object-position: 30% top"></div>
-      </div>
-      <div class="body">
-        <p class="meta">WiSe 2025/26, Modul Grundlagen Projektmanagement, Team aus 7</p>
-        <h3>KI-gestützter Travel-Agent: Projekt für die Bundesverwaltung</h3>
-        <p class="teaser">Vom Projektauftrag über Zeitplan, Kostenschätzung und Anbieterbewertung bis zum klickbaren Prototyp für Dienstreisen in einer (fiktiven) Behörde.</p>
-        <div class="foot">
-          <ul class="tags"><li>Projektmanagement</li><li>Gantt</li><li>Prototyp</li></ul>
-          <span class="more">Details ansehen</span>
-        </div>
-      </div>
-    </a>
-
-    <!-- Kachel 3: Gym-Tracker -->
-    <a class="card" href="#gym-tracker" aria-label="Details: Gym-Tracker">
-      <div class="cover collage" aria-hidden="true">
-        <div><img class="pos-left" src="img/gymtracker-dashboard.webp" width="1376" height="640" alt=""></div>
-        <div><img src="img/gymtracker-training.webp" width="1376" height="640" alt=""></div>
-        <div><img class="pos-left" src="img/gymtracker-verlauf.webp" width="1376" height="640" alt=""></div>
-      </div>
-      <div class="body">
-        <p class="meta">SoSe 2026, Modul Webtechnologien, Team aus 2</p>
-        <h3>Gym-Tracker: Webanwendung für Trainingspläne</h3>
-        <p class="teaser">Workouts planen, Übungen suchen und Training protokollieren, mit eigenem Login für jeden Nutzer.</p>
-        <div class="foot">
-          <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Vue 3</li><li>PostgreSQL</li></ul>
-          <span class="more">Details ansehen</span>
-        </div>
-      </div>
-    </a>
-
-    <!-- Kachel 4: PackToTheRoots -->
-    <a class="card" href="#packtotheroots" aria-label="Details: PackToTheRoots">
-      <div class="cover collage light" aria-hidden="true">
-        <div><img src="img/ptr-wertschoepfung.webp" width="1090" height="456" alt=""></div>
-        <div><img src="img/ptr-anforderungen.webp" width="1200" height="1090" alt=""></div>
-        <div><img src="img/ptr-uipath.webp" width="622" height="1151" alt="" style="object-position: center 38%"></div>
-      </div>
-      <div class="body">
-        <p class="meta">SoSe 2026, Modul Modellierung von Anwendungssystemen, Team aus 4</p>
-        <h3>PackToTheRoots: Prozessautomatisierung mit Camunda und UiPath</h3>
-        <p class="teaser">Auftrags-, Wertschöpfungs- und Reklamationsprozess eines fiktiven Verpackungsunternehmens, in BPMN modelliert, mit Camunda automatisiert und um einen UiPath-Bot ergänzt.</p>
-        <div class="foot">
-          <ul class="tags"><li>Camunda 7</li><li>BPMN 2.0</li><li>Node.js</li><li>UiPath</li></ul>
-          <span class="more">Details ansehen</span>
-        </div>
-      </div>
-    </a>
-
-  </div>
-
-  <section aria-labelledby="badges-title">
-    <h2 class="badges-title" id="badges-title">Abzeichen und Zertifikate</h2>
-    <div class="badges">
-
-      <a class="badge" href="zertifikate/datacamp-introduction-to-r.pdf" target="_blank" rel="noopener">
-        <svg class="badge-icon ill" viewBox="0 0 52 52" aria-hidden="true"><path d="M19 31.5 15.5 47l5.5-3 5 4.5"/><path d="M33 31.5 36.5 47l-5.5-3-5 4.5"/><circle class="f" cx="26" cy="20" r="15"/><circle class="soft" cx="26" cy="20" r="10.5"/><path d="M20 25.5h12M21.5 25.5v-4M26 25.5v-8M30.5 25.5v-6"/></svg>
-        <span class="badge-text">
-          <b>Introduction to R</b>
-          <small>DataCamp&nbsp;· April&nbsp;2026&nbsp;· 4&nbsp;Std.</small>
-          <span class="more">Zertifikat ansehen</span>
-        </span>
-      </a>
-
-      <a class="badge" href="https://academy.claude.com/verify/0300bf1ab2e7ac4959012af6879f69b0" target="_blank" rel="noopener">
-        <svg class="badge-icon ill" viewBox="0 0 52 52" aria-hidden="true"><path d="M19 31.5 15.5 47l5.5-3 5 4.5"/><path d="M33 31.5 36.5 47l-5.5-3-5 4.5"/><circle class="f" cx="26" cy="20" r="15"/><circle class="soft" cx="26" cy="20" r="10.5"/><path d="M21.5 16.5 18 20l3.5 3.5M30.5 16.5 34 20l-3.5 3.5M27.5 14.5l-3 11"/></svg>
-        <span class="badge-text">
-          <b>Claude Code in Action</b>
-          <small>Claude Academy (Anthropic)&nbsp;· September&nbsp;2026</small>
-          <span class="more">Abzeichen prüfen</span>
-        </span>
-      </a>
-
-      <a class="badge" href="https://academy.claude.com/verify/a51023161fd778ae896fe32622bc1d9b" target="_blank" rel="noopener">
-        <svg class="badge-icon ill" viewBox="0 0 52 52" aria-hidden="true"><path d="M19 31.5 15.5 47l5.5-3 5 4.5"/><path d="M33 31.5 36.5 47l-5.5-3-5 4.5"/><circle class="f" cx="26" cy="20" r="15"/><circle class="soft" cx="26" cy="20" r="10.5"/><path d="M20.5 20.5l4 4 7-8.5"/></svg>
-        <span class="badge-text">
-          <b>AI Fluency for Students</b>
-          <small>Claude Academy (Anthropic)&nbsp;· September&nbsp;2026</small>
-          <span class="more">Abzeichen prüfen</span>
-        </span>
-      </a>
-
+      <div class="fach details" id="dathedungeon-details"><div class="innen">
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="dathedungeon-1"><span>Die Story</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="dathedungeon-1"><div class="innen">
+    <p class="lead">Ein 2D-Dungeon-Crawler, dessen Schauplatz unsere eigene Schule ist. Flure und Klassenräume sind dem Dathe-Gymnasium nachempfunden.</p>
+<p>Die Schule ist voller Monster, die durch ein Ritual entstanden sind. Raum für Raum muss man sie vertreiben, um das Ritual zu brechen. Wer es schafft, bekommt seinen Abschluss. Wer verliert, liest: „NO ALLGEMEINE HOCHSCHULREIFE FOR YOU IN THIS LIFE.“</p>
+            </div></div>
+          </div>
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="dathedungeon-2"><span>Gameplay</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="dathedungeon-2"><div class="innen">
+    <ul class="points">
+      <li>17 Räume, die nacheinander freigespielt werden</li>
+      <li>Zu Beginn erklärt ein Lehrer die Steuerung, an einer Trainingspuppe übt man den Angriff</li>
+      <li>Türen öffnen sich nur mit Schlüssel, beim Betreten eines Raums erscheinen die Monster</li>
+      <li>Gegenstände wie Stiefel machen schneller, Herzen zeigen das Leben an</li>
+      <li>Intro- und Outro-Animation, Musik und Soundeffekte</li>
+    </ul>
+            </div></div>
+          </div>
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="dathedungeon-3"><span>Mein Beitrag</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="dathedungeon-3"><div class="innen">
+    <ul class="points">
+      <li><strong>Spiellogik:</strong> wie sich Spielfigur, Monster und Räume verhalten</li>
+      <li><strong>Gameplay-Design:</strong> Ablauf, Schwierigkeit und Fortschritt durch die Räume</li>
+      <li><strong>Character Design:</strong> Gestaltung der Spielfiguren</li>
+    </ul>
+            </div></div>
+          </div>
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="dathedungeon-4"><span>Umsetzung</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="dathedungeon-4"><div class="innen">
+    <p>Java mit Swing, eigener Game Loop mit 60 Bildern pro Sekunde, eine Kachelkarte mit 76 × 61 Feldern, Kollisionserkennung, Sprite-Animationen und Spielzustände wie Titelbildschirm, Dialog, Pause und Game Over.</p>
+            </div></div>
+          </div>
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="dathedungeon-5"><span>Bilder</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="dathedungeon-5"><div class="innen">
+    <div class="gallery">
+      <a href="img/dathedungeon-kampf.webp" target="_blank" rel="noopener"><img src="img/dathedungeon-kampf.webp" width="1376" height="640" loading="lazy" alt="Kampf gegen Monster im Geografieraum"></a>
+      <a href="img/dathedungeon-dialog.webp" target="_blank" rel="noopener"><img src="img/dathedungeon-dialog.webp" width="1376" height="640" loading="lazy" alt="Gespräch mit einem Lehrer auf dem Schulflur"></a>
+      <a href="img/dathedungeon-start.webp" target="_blank" rel="noopener"><img src="img/dathedungeon-start.webp" width="1376" height="640" loading="lazy" alt="Startbildschirm von DatheDungeon"></a>
     </div>
+    <p class="gallery-note">Kampf im Geografieraum, Gespräch mit einem Lehrer, Startbildschirm. Zum Vergrößern anklicken.</p>
+            </div></div>
+          </div>
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="dathedungeon-6"><span>Technik</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="dathedungeon-6"><div class="innen">
+    <ul class="tags"><li>Java</li><li>Java Swing</li><li>2D-Grafik</li><li>Pixel Art</li><li>Teamarbeit</li></ul>
+    <div class="links">
+      <a href="dathedungeon/">Im Browser spielen</a>
+      <a href="dathedungeon/DatheDungeon.jar" download>Download als .jar (Java 8 oder neuer)</a>
+    </div>
+            </div></div>
+          </div>
+      </div></div>
+    </div>
+    <a class="widget tun" style="--n:1" href="dathedungeon/"><h3>Im Browser spielen</h3><p>Das Spiel startet direkt auf dieser Seite.</p></a>
+    <div class="widget" style="--n:2"><div class="gross">17</div><p>Räume, die nacheinander freigespielt werden</p></div>
+    <div class="widget ganz" style="--n:3"><h3>Mein Teil</h3><p>Spiellogik, Gameplay-Design und Character Design: wie sich Figur, Monster und Räume verhalten und wie schwer es wird.</p></div>
+    </div>
+    <div class="platz" data-objekt="schwert" aria-hidden="true"></div>
   </section>
-</main>
 
-<footer>
-  <div class="wrap">Stand: Dezember 2026</div>
-</footer>
-
-<!-- ===================== Detailansichten ===================== -->
-
-<dialog class="detail" id="packtotheroots" aria-labelledby="ptr-title">
-  <button class="close" type="button" aria-label="Schließen">×</button>
-  <div class="detail-body">
-    <p class="meta">SoSe 2026, HTW Berlin, Modul Modellierung von Anwendungssystemen, Team aus 4 Personen</p>
-    <h2 id="ptr-title">PackToTheRoots: Prozessautomatisierung mit Camunda und UiPath</h2>
-    <p class="lead">Für das fiktive, nachhaltige Verpackungsunternehmen PackToTheRoots haben wir mehrere Geschäftsprozesse in BPMN modelliert, mit der Process Engine Camunda 7 automatisiert und untersucht, welche Schritte zusätzlich ein Software-Roboter (RPA) übernehmen kann.</p>
-
+  <section class="projekt" id="projekt-travel-agent" aria-label="Travel-Agent">
+    <div class="stapel">
+    <div class="widget haupt ganz" id="travel-agent">
+      <div class="collage" aria-hidden="true">
+        <div><img class="links" src="img/travel-mockups.webp" width="1821" height="1002" loading="lazy" alt=""></div>
+        <div><img src="img/travel-psp.webp" width="1200" height="1000" loading="lazy" alt=""></div>
+        <div><img src="img/travel-zeitplan.webp" width="2000" height="1153" loading="lazy" alt="" style="object-position: 30% top"></div>
+      </div>
+      <div class="inhalt">
+        <p class="wann">WiSe 2025/26, Team aus 7</p>
+        <h2>KI-gestützter Travel-Agent</h2>
+        <p class="teaser">Vom Projektauftrag über Zeitplan, Kostenschätzung und Anbieterbewertung bis zum klickbaren Prototyp für Dienstreisen in einer (fiktiven) Behörde.</p>
+        <button type="button" class="mehr" aria-expanded="false" aria-controls="travel-agent-details"><span class="mehr-text"><span>Details ansehen</span><span aria-hidden="true">Details schließen</span></span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
+      </div>
+      <div class="fach details" id="travel-agent-details"><div class="innen">
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="travel-agent-1"><span>Der Auftrag</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="travel-agent-1"><div class="innen">
+    <p class="lead">Ein fiktives Bundesministerium wollte eine App, mit der Mitarbeitende Dienstreisen suchen, buchen und nach dem Bundesreisekostenrecht abrechnen, unterstützt durch KI. Wir haben das Projekt von Anfang bis Ende durchgeführt, mit unserem Dozenten in der Rolle des Auftraggebers: Planung, Marktanalyse, Empfehlung eines Anbieters und ein klickbarer Prototyp.</p>
+            </div></div>
+          </div>
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="travel-agent-2"><span>Projektplanung</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="travel-agent-2"><div class="innen">
+    <ul class="points">
+      <li><strong>Make or Buy:</strong> Standardsoftware statt Eigenentwicklung, weil die Zeit knapp war und fertige Lösungen das Reisekostenrecht schon abbilden</li>
+      <li><strong>Zeitplan und Projektstrukturplan:</strong> vier Monate, fünf Teilbereiche von Organisation bis Qualitätssicherung</li>
+      <li><strong>Aufwandsschätzung:</strong> drei Szenarien in Personentagen, im realistischen Fall rund 108.000 Euro bei einem Budget von 115.000 Euro</li>
+      <li><strong>Anbieterauswahl:</strong> Nutzwertanalyse und Investitionsrechnung über fünf Jahre für die fünf besten Anbieter, am Ende die Empfehlung für Navan</li>
+    </ul>
+            </div></div>
+          </div>
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="travel-agent-3"><span>Prototyp</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="travel-agent-3"><div class="innen">
+    <p>Der Anbieter konnte keine Testumgebung bereitstellen, also haben wir eine eigene Web-App als Single Page Application gebaut und auf Vercel gehostet. Sie zeigt den typischen Ablauf: KI-gestützte Suche, Buchung, Belege hochladen und Abrechnung, am Desktop und auf dem iPhone.</p>
+            </div></div>
+          </div>
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="travel-agent-4"><span>Qualitätssicherung und Einführung</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="travel-agent-4"><div class="innen">
+    <ul class="points">
+      <li>Testkatalog mit funktionalen, UI- und Validierungstests, manuell in der Live-Umgebung durchgeführt und in einem Fehlerprotokoll dokumentiert</li>
+      <li>Einführungskonzept: Software as a Service mit Single Sign-on, Anbindung an Finanz- und Personalsysteme, Pilotphase mit Parallelbetrieb, stufenweiser Rollout und Change Management</li>
+    </ul>
+            </div></div>
+          </div>
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="travel-agent-5"><span>Ergebnis</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="travel-agent-5"><div class="innen">
+    <p>Übergabe mit Abschlusspräsentation im Februar 2026. Das Modul habe ich mit 1,0 abgeschlossen.</p>
+            </div></div>
+          </div>
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="travel-agent-6"><span>Bilder</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="travel-agent-6"><div class="innen">
     <div class="gallery">
-      <a class="light" href="img/ptr-auftragsprozess.webp" target="_blank" rel="noopener"><img src="img/ptr-auftragsprozess.webp" width="2400" height="748" loading="lazy" alt="BPMN-Diagramm des Auftragsprozesses von der Terminbuchung bis zur Auftragsbestätigung"></a>
-      <a class="light" href="img/ptr-anforderungen.webp" target="_blank" rel="noopener"><img src="img/ptr-anforderungen.webp" width="1200" height="1090" loading="lazy" alt="Camunda-Formular, in dem Nachhaltigkeits- und Qualitätsanforderungen per Schieberegler gewichtet werden"></a>
-      <a class="tall" href="img/ptr-uipath.webp" target="_blank" rel="noopener"><img src="img/ptr-uipath.webp" width="622" height="1151" loading="lazy" alt="UiPath-Workflow: Der Bot liest Vorgangsnummern aus der Camunda-Tasklist, trägt Abhol- und Zustelldatum ein und klickt auf Complete"></a>
-      <a class="light" href="img/ptr-materialauswahl.webp" target="_blank" rel="noopener"><img src="img/ptr-materialauswahl.webp" width="1200" height="1090" loading="lazy" alt="Die drei bestbewerteten Materialien mit Lieferant und Score"></a>
-      <a class="light wide" href="img/ptr-wertschoepfung.webp" target="_blank" rel="noopener"><img src="img/ptr-wertschoepfung.webp" width="1090" height="456" loading="lazy" alt="Ausschnitt aus dem Wertschöpfungsprozess: Prototyp entwickeln, testen, Kosten prüfen und Feedback einholen"></a>
+      <a class="light" href="img/travel-mockups.webp" target="_blank" rel="noopener"><img src="img/travel-mockups.webp" width="1821" height="1002" loading="lazy" alt="Mockups der App: Startseite, KI-Empfehlungen, eigene Dienstreisen und Belegabrechnung"></a>
+      <a class="light" href="img/travel-psp.webp" target="_blank" rel="noopener"><img src="img/travel-psp.webp" width="1200" height="1000" loading="lazy" alt="Projektstrukturplan mit fünf Teilbereichen"></a>
+      <a class="light" href="img/travel-aufwand.webp" target="_blank" rel="noopener"><img src="img/travel-aufwand.webp" width="1200" height="1000" loading="lazy" alt="Aufwandsschätzung in Personentagen für Best, Average und Worst Case"></a>
+      <a class="light wide" href="img/travel-zeitplan.webp" target="_blank" rel="noopener"><img src="img/travel-zeitplan.webp" width="2000" height="1153" loading="lazy" alt="Zeitplan als Gantt-Diagramm von Oktober 2025 bis Februar 2026"></a>
     </div>
-    <p class="gallery-note">Auftragsprozess in BPMN, Anforderungen im Camunda-Formular, UiPath-Bot, der eine Aufgabe in der Camunda-Tasklist selbst erledigt, Materialvergleich mit Score, Prototyp-Schleife im Wertschöpfungsprozess. Zum Vergrößern anklicken.</p>
+    <p class="gallery-note">Mockups des Prototyps, Projektstrukturplan, Aufwandsschätzung in drei Szenarien, Zeitplan als Gantt-Diagramm. Zum Vergrößern anklicken.</p>
+            </div></div>
+          </div>
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="travel-agent-7"><span>Methoden</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="travel-agent-7"><div class="innen">
+    <ul class="tags"><li>Projektmanagement</li><li>Gantt</li><li>Aufwandsschätzung</li><li>Nutzwertanalyse</li><li>Investitionsrechnung</li><li>Prototyping</li><li>Vercel</li></ul>
+    <div class="links">
+      <a href="https://travelagent-ai-snowy.vercel.app/" target="_blank" rel="noopener">Prototyp ansehen</a>
+    </div>
+            </div></div>
+          </div>
+      </div></div>
+    </div>
+    <div class="widget" style="--n:1"><div class="gross">1,0</div><p>Note in Grundlagen Projektmanagement</p></div>
+    <div class="widget" style="--n:2"><h3>108.000 von 115.000 Euro</h3><div class="balken" aria-hidden="true"><i></i></div><p>Unsere Schätzung im realistischen Fall, gemessen am Budget</p></div>
+    <a class="widget tun ganz" style="--n:3" href="https://travelagent-ai-snowy.vercel.app/" target="_blank" rel="noopener"><h3>Prototyp ansehen</h3><p>Dienstreise suchen, buchen und abrechnen, zum Durchklicken.</p></a>
+    </div>
+    <div class="platz" data-objekt="flieger" aria-hidden="true"></div>
+  </section>
 
-    <h4>Worum es geht</h4>
-    <ul class="points">
-      <li><strong>Auftragsprozess:</strong> Ein Handelskunde bestellt Verpackungen für eine Kampagne, mit festem Budget und FSC-zertifizierten Materialien.</li>
-      <li><strong>Wertschöpfungsprozess:</strong> Vom internen Auftrag über Materialauswahl, Prototyp und Kostenrechnung bis zur Produktionsplanung.</li>
-      <li><strong>Reklamationsprozess:</strong> Reklamationen werden mit einer Ticketnummer erfasst und bearbeitet. Benachrichtigungen gehen automatisch per E-Mail raus.</li>
-      <li><strong>Robotic Process Automation:</strong> Die Transportbuchung im Reklamationsprozess erledigt ein UiPath-Bot statt eines Menschen.</li>
-    </ul>
-
-    <h4>Mein Beitrag: Camunda</h4>
-    <ul class="points">
-      <li>Zwei Node.js-Worker für Camunda External Tasks lauffähig gemacht und paketiert: SMTP mit STARTTLS, Topic-Subscriptions und Authentifizierung an der Camunda REST-API</li>
-      <li>Fehler in einem Execution Listener behoben, bei dem die Empfängeradresse für E-Mails falsch gesetzt war</li>
-      <li>Formularfelder per Python-Skript vereinheitlicht und alle Prozessschritte auf Deutsch dokumentiert</li>
-      <li>Entwicklerdokumentation, Formulartabellen für alle 12 User Tasks und Skripte für Video-Tutorials erstellt</li>
-    </ul>
-
-    <h4>Mein Beitrag: UiPath</h4>
-    <ul class="points">
-      <li>Den Bot für den Schritt „Transport / Kurier buchen“ im Reklamationsprozess umgesetzt: Er berechnet Abhol- und Zustelldatum, öffnet die Camunda-Tasklist im Browser, liest die Vorgangsnummer aus, füllt das Formular aus, schließt die Aufgabe ab und legt einen Lieferschein als Textdatei an</li>
-      <li>Zu zweit ohne Vorerfahrung in UiPath Studio eingearbeitet und die wichtigsten Aktivitäten dokumentiert</li>
-      <li>Außerdem einen Bot gebaut, der Daten aus einer Excel-Tabelle liest und automatisch in ein Webformular einträgt</li>
-      <li>RPA mit klassischer Programmierung verglichen: Wann lohnt sich ein Bot, und wann ist eigener Code die bessere Wahl?</li>
-    </ul>
-
-    <h4>Ergebnis</h4>
-    <p>Abschlusspräsentation mit dem durchgespielten Kundenszenario, Lessons Learned zu Teamarbeit und Projektmanagement sowie einer Aufwandsabrechnung pro Teammitglied. Das Modul habe ich mit 1,7 abgeschlossen.</p>
-
-    <ul class="tags"><li>Camunda 7</li><li>BPMN 2.0</li><li>Node.js</li><li>REST-API</li><li>SMTP</li><li>UiPath Studio</li><li>RPA</li><li>Excel</li><li>Python</li></ul>
-  </div>
-</dialog>
-
-<dialog class="detail" id="gym-tracker" aria-labelledby="gym-title">
-  <button class="close" type="button" aria-label="Schließen">×</button>
-  <div class="detail-body">
-    <p class="meta">SoSe 2026, HTW Berlin, Modul Webtechnologien, Team aus 2 Personen</p>
-    <h2 id="gym-title">Gym-Tracker: Webanwendung für Trainingspläne</h2>
+  <section class="projekt" id="projekt-gym-tracker" aria-label="Gym-Tracker">
+    <div class="stapel">
+    <div class="widget haupt ganz" id="gym-tracker">
+      <div class="collage" aria-hidden="true">
+        <div><img class="links" src="img/gymtracker-dashboard.webp" width="1376" height="640" loading="lazy" alt=""></div>
+        <div><img src="img/gymtracker-training.webp" width="1376" height="640" loading="lazy" alt=""></div>
+        <div><img class="links" src="img/gymtracker-verlauf.webp" width="1376" height="640" loading="lazy" alt=""></div>
+      </div>
+      <div class="inhalt">
+        <p class="wann">SoSe 2026, Team aus 2</p>
+        <h2>Gym-Tracker</h2>
+        <p class="teaser">Workouts planen, Übungen suchen und Training protokollieren, mit eigenem Login für jeden Nutzer. Gebaut mit Spring Boot, Vue 3 und PostgreSQL.</p>
+        <button type="button" class="mehr" aria-expanded="false" aria-controls="gym-tracker-details"><span class="mehr-text"><span>Details ansehen</span><span aria-hidden="true">Details schließen</span></span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
+      </div>
+      <div class="fach details" id="gym-tracker-details"><div class="innen">
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="gym-tracker-1"><span>Funktionen</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="gym-tracker-1"><div class="innen">
     <p class="lead">Eine Webanwendung, mit der man sein Training plant und protokolliert, sodass Fortschritte über die Zeit sichtbar werden.</p>
-
-    <div class="gallery">
-      <a href="img/gymtracker-dashboard.webp" target="_blank" rel="noopener"><img src="img/gymtracker-dashboard.webp" width="1376" height="640" loading="lazy" alt="Dashboard mit Statistiken, Workout-Vorlagen und Trainingskalender"></a>
-      <a href="img/gymtracker-training.webp" target="_blank" rel="noopener"><img src="img/gymtracker-training.webp" width="1376" height="640" loading="lazy" alt="Laufendes Training mit Gewicht und Wiederholungen pro Satz"></a>
-      <a href="img/gymtracker-verlauf.webp" target="_blank" rel="noopener"><img src="img/gymtracker-verlauf.webp" width="1376" height="640" loading="lazy" alt="Trainingsverlauf mit allen bisherigen Sessions"></a>
-    </div>
-    <p class="gallery-note">Dashboard, laufendes Training, Trainingsverlauf. Screenshots mit Beispieldaten, zum Vergrößern anklicken.</p>
-
-    <h4>Funktionen</h4>
-    <ul class="points">
+<ul class="points">
       <li>Workouts anlegen und Übungen aus einer Bibliothek hinzufügen</li>
       <li>Eigene Übungen erstellen</li>
       <li>Workout starten und pro Satz Gewicht und Wiederholungen erfassen</li>
       <li>Trainingsverlauf und Kalender</li>
       <li>Login, jeder Nutzer sieht nur seine eigenen Daten</li>
     </ul>
-
-    <h4>Mein Beitrag</h4>
+            </div></div>
+          </div>
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="gym-tracker-2"><span>Mein Beitrag</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="gym-tracker-2"><div class="innen">
     <ul class="points">
       <li>Datenmodell für Übungen und Workouts im Backend angelegt (Entities, Repositories, Services)</li>
       <li>Übungssuche über eine externe Übungs-API, im Backend und im Frontend</li>
@@ -538,137 +501,180 @@
       <li>Frontend an die REST-API angebunden und Dashboard überarbeitet</li>
       <li>Dockerfile für das Deployment auf Render erstellt</li>
     </ul>
-
-    <h4>Aufbau</h4>
+            </div></div>
+          </div>
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="gym-tracker-3"><span>Aufbau</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="gym-tracker-3"><div class="innen">
     <p>Frontend mit Vue 3 und TypeScript, REST-API mit Spring Boot in Java, PostgreSQL als Datenbank. Tests und Builds laufen automatisch über GitHub Actions, das Deployment per Docker auf Render.</p>
-
-    <h4>Ergebnis</h4>
+            </div></div>
+          </div>
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="gym-tracker-4"><span>Ergebnis</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="gym-tracker-4"><div class="innen">
     <p>Das Modul habe ich mit 1,3 abgeschlossen.</p>
-
+            </div></div>
+          </div>
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="gym-tracker-5"><span>Bilder</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="gym-tracker-5"><div class="innen">
+    <div class="gallery">
+      <a href="img/gymtracker-dashboard.webp" target="_blank" rel="noopener"><img src="img/gymtracker-dashboard.webp" width="1376" height="640" loading="lazy" alt="Dashboard mit Statistiken, Workout-Vorlagen und Trainingskalender"></a>
+      <a href="img/gymtracker-training.webp" target="_blank" rel="noopener"><img src="img/gymtracker-training.webp" width="1376" height="640" loading="lazy" alt="Laufendes Training mit Gewicht und Wiederholungen pro Satz"></a>
+      <a href="img/gymtracker-verlauf.webp" target="_blank" rel="noopener"><img src="img/gymtracker-verlauf.webp" width="1376" height="640" loading="lazy" alt="Trainingsverlauf mit allen bisherigen Sessions"></a>
+    </div>
+    <p class="gallery-note">Dashboard, laufendes Training, Trainingsverlauf. Screenshots mit Beispieldaten, zum Vergrößern anklicken.</p>
+            </div></div>
+          </div>
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="gym-tracker-6"><span>Technik</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="gym-tracker-6"><div class="innen">
     <ul class="tags"><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>Vue 3</li><li>TypeScript</li><li>Auth0</li><li>Docker</li><li>GitHub Actions</li><li>JUnit</li></ul>
     <div class="links">
       <a href="https://github.com/quangoat/gym-tracker-backend" target="_blank" rel="noopener">Code Backend</a>
       <a href="https://github.com/trangdo06/gym-tracker-frontend" target="_blank" rel="noopener">Code Frontend</a>
     </div>
-  </div>
-</dialog>
+            </div></div>
+          </div>
+      </div></div>
+    </div>
+    <div class="widget ganz" style="--n:1"><h3>Mein Teil</h3><p>Datenmodell im Backend, Übungssuche über eine externe API, Login mit Auth0, Unit-Tests und das Dockerfile für das Deployment.</p></div>
+    <div class="widget" style="--n:2"><div class="gross">1,3</div><p>Note in Web&shy;technologien</p></div>
+    <div class="widget" style="--n:3"><h3>Code auf GitHub</h3><div class="verweise"><a href="https://github.com/quangoat/gym-tracker-backend" target="_blank" rel="noopener">Backend</a><a href="https://github.com/trangdo06/gym-tracker-frontend" target="_blank" rel="noopener">Frontend</a></div></div>
+    </div>
+    <div class="platz" data-objekt="hantel" aria-hidden="true"></div>
+  </section>
 
-<dialog class="detail" id="travel-agent" aria-labelledby="travel-title">
-  <button class="close" type="button" aria-label="Schließen">×</button>
-  <div class="detail-body">
-    <p class="meta">WiSe 2025/26, HTW Berlin, Modul Grundlagen Projektmanagement, Team aus 7 Personen</p>
-    <h2 id="travel-title">KI-gestützter Travel-Agent: Projekt für die Bundesverwaltung</h2>
-    <p class="lead">Ein fiktives Bundesministerium wollte eine App, mit der Mitarbeitende Dienstreisen suchen, buchen und nach dem Bundesreisekostenrecht abrechnen, unterstützt durch KI. Wir haben das Projekt von Anfang bis Ende durchgeführt, mit unserem Dozenten in der Rolle des Auftraggebers: Planung, Marktanalyse, Empfehlung eines Anbieters und ein klickbarer Prototyp.</p>
-
+  <section class="projekt" id="projekt-packtotheroots" aria-label="PackToTheRoots">
+    <div class="stapel">
+    <div class="widget haupt ganz" id="packtotheroots">
+      <div class="collage" aria-hidden="true">
+        <div><img src="img/ptr-wertschoepfung.webp" width="1090" height="456" loading="lazy" alt=""></div>
+        <div><img src="img/ptr-anforderungen.webp" width="1200" height="1090" loading="lazy" alt=""></div>
+        <div><img src="img/ptr-uipath.webp" width="622" height="1151" loading="lazy" alt="" style="object-position: center 38%"></div>
+      </div>
+      <div class="inhalt">
+        <p class="wann">SoSe 2026, Team aus 4</p>
+        <h2>PackToTheRoots</h2>
+        <p class="teaser">Drei Prozesse eines fiktiven Verpackungsunternehmens, in BPMN modelliert, mit Camunda automatisiert und um einen UiPath-Bot ergänzt.</p>
+        <button type="button" class="mehr" aria-expanded="false" aria-controls="packtotheroots-details"><span class="mehr-text"><span>Details ansehen</span><span aria-hidden="true">Details schließen</span></span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
+      </div>
+      <div class="fach details" id="packtotheroots-details"><div class="innen">
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="packtotheroots-1"><span>Worum es geht</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="packtotheroots-1"><div class="innen">
+    <p class="lead">Für das fiktive, nachhaltige Verpackungsunternehmen PackToTheRoots haben wir mehrere Geschäftsprozesse in BPMN modelliert, mit der Process Engine Camunda 7 automatisiert und untersucht, welche Schritte zusätzlich ein Software-Roboter (RPA) übernehmen kann.</p>
+<ul class="points">
+      <li><strong>Auftragsprozess:</strong> Ein Handelskunde bestellt Verpackungen für eine Kampagne, mit festem Budget und FSC-zertifizierten Materialien.</li>
+      <li><strong>Wertschöpfungsprozess:</strong> Vom internen Auftrag über Materialauswahl, Prototyp und Kostenrechnung bis zur Produktionsplanung.</li>
+      <li><strong>Reklamationsprozess:</strong> Reklamationen werden mit einer Ticketnummer erfasst und bearbeitet. Benachrichtigungen gehen automatisch per E-Mail raus.</li>
+      <li><strong>Robotic Process Automation:</strong> Die Transportbuchung im Reklamationsprozess erledigt ein UiPath-Bot statt eines Menschen.</li>
+    </ul>
+            </div></div>
+          </div>
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="packtotheroots-2"><span>Mein Beitrag: Camunda</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="packtotheroots-2"><div class="innen">
+    <ul class="points">
+      <li>Zwei Node.js-Worker für Camunda External Tasks lauffähig gemacht und paketiert: SMTP mit STARTTLS, Topic-Subscriptions und Authentifizierung an der Camunda REST-API</li>
+      <li>Fehler in einem Execution Listener behoben, bei dem die Empfängeradresse für E-Mails falsch gesetzt war</li>
+      <li>Formularfelder per Python-Skript vereinheitlicht und alle Prozessschritte auf Deutsch dokumentiert</li>
+      <li>Entwicklerdokumentation, Formulartabellen für alle 12 User Tasks und Skripte für Video-Tutorials erstellt</li>
+    </ul>
+            </div></div>
+          </div>
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="packtotheroots-3"><span>Mein Beitrag: UiPath</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="packtotheroots-3"><div class="innen">
+    <ul class="points">
+      <li>Den Bot für den Schritt „Transport / Kurier buchen“ im Reklamationsprozess umgesetzt: Er berechnet Abhol- und Zustelldatum, öffnet die Camunda-Tasklist im Browser, liest die Vorgangsnummer aus, füllt das Formular aus, schließt die Aufgabe ab und legt einen Lieferschein als Textdatei an</li>
+      <li>Zu zweit ohne Vorerfahrung in UiPath Studio eingearbeitet und die wichtigsten Aktivitäten dokumentiert</li>
+      <li>Außerdem einen Bot gebaut, der Daten aus einer Excel-Tabelle liest und automatisch in ein Webformular einträgt</li>
+      <li>RPA mit klassischer Programmierung verglichen: Wann lohnt sich ein Bot, und wann ist eigener Code die bessere Wahl?</li>
+    </ul>
+            </div></div>
+          </div>
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="packtotheroots-4"><span>Ergebnis</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="packtotheroots-4"><div class="innen">
+    <p>Abschlusspräsentation mit dem durchgespielten Kundenszenario, Lessons Learned zu Teamarbeit und Projektmanagement sowie einer Aufwandsabrechnung pro Teammitglied. Das Modul habe ich mit 1,7 abgeschlossen.</p>
+            </div></div>
+          </div>
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="packtotheroots-5"><span>Bilder</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="packtotheroots-5"><div class="innen">
     <div class="gallery">
-      <a class="light" href="img/travel-mockups.webp" target="_blank" rel="noopener"><img src="img/travel-mockups.webp" width="1821" height="1002" loading="lazy" alt="Mockups der App: Startseite, KI-Empfehlungen, eigene Dienstreisen und Belegabrechnung"></a>
-      <a class="light" href="img/travel-psp.webp" target="_blank" rel="noopener"><img src="img/travel-psp.webp" width="1200" height="1000" loading="lazy" alt="Projektstrukturplan mit fünf Teilbereichen"></a>
-      <a class="light" href="img/travel-aufwand.webp" target="_blank" rel="noopener"><img src="img/travel-aufwand.webp" width="1200" height="1000" loading="lazy" alt="Aufwandsschätzung in Personentagen für Best, Average und Worst Case"></a>
-      <a class="light wide" href="img/travel-zeitplan.webp" target="_blank" rel="noopener"><img src="img/travel-zeitplan.webp" width="2000" height="1153" loading="lazy" alt="Zeitplan als Gantt-Diagramm von Oktober 2025 bis Februar 2026"></a>
+      <a class="light" href="img/ptr-auftragsprozess.webp" target="_blank" rel="noopener"><img src="img/ptr-auftragsprozess.webp" width="2400" height="748" loading="lazy" alt="BPMN-Diagramm des Auftragsprozesses von der Terminbuchung bis zur Auftragsbestätigung"></a>
+      <a class="light" href="img/ptr-anforderungen.webp" target="_blank" rel="noopener"><img src="img/ptr-anforderungen.webp" width="1200" height="1090" loading="lazy" alt="Camunda-Formular, in dem Nachhaltigkeits- und Qualitätsanforderungen per Schieberegler gewichtet werden"></a>
+      <a class="tall" href="img/ptr-uipath.webp" target="_blank" rel="noopener"><img src="img/ptr-uipath.webp" width="622" height="1151" loading="lazy" alt="UiPath-Workflow: Der Bot liest Vorgangsnummern aus der Camunda-Tasklist, trägt Abhol- und Zustelldatum ein und klickt auf Complete"></a>
+      <a class="light" href="img/ptr-materialauswahl.webp" target="_blank" rel="noopener"><img src="img/ptr-materialauswahl.webp" width="1200" height="1090" loading="lazy" alt="Die drei bestbewerteten Materialien mit Lieferant und Score"></a>
+      <a class="light wide" href="img/ptr-wertschoepfung.webp" target="_blank" rel="noopener"><img src="img/ptr-wertschoepfung.webp" width="1090" height="456" loading="lazy" alt="Ausschnitt aus dem Wertschöpfungsprozess: Prototyp entwickeln, testen, Kosten prüfen und Feedback einholen"></a>
     </div>
-    <p class="gallery-note">Mockups des Prototyps, Projektstrukturplan, Aufwandsschätzung in drei Szenarien, Zeitplan als Gantt-Diagramm. Zum Vergrößern anklicken.</p>
-
-    <h4>Projektplanung</h4>
-    <ul class="points">
-      <li><strong>Make or Buy:</strong> Standardsoftware statt Eigenentwicklung, weil die Zeit knapp war und fertige Lösungen das Reisekostenrecht schon abbilden</li>
-      <li><strong>Zeitplan und Projektstrukturplan:</strong> vier Monate, fünf Teilbereiche von Organisation bis Qualitätssicherung</li>
-      <li><strong>Aufwandsschätzung:</strong> drei Szenarien in Personentagen, im realistischen Fall rund 108.000 Euro bei einem Budget von 115.000 Euro</li>
-      <li><strong>Anbieterauswahl:</strong> Nutzwertanalyse und Investitionsrechnung über fünf Jahre für die fünf besten Anbieter, am Ende die Empfehlung für Navan</li>
-    </ul>
-
-    <h4>Prototyp</h4>
-    <p>Der Anbieter konnte keine Testumgebung bereitstellen, also haben wir eine eigene Web-App als Single Page Application gebaut und auf Vercel gehostet. Sie zeigt den typischen Ablauf: KI-gestützte Suche, Buchung, Belege hochladen und Abrechnung, am Desktop und auf dem iPhone.</p>
-
-    <h4>Qualitätssicherung und Einführung</h4>
-    <ul class="points">
-      <li>Testkatalog mit funktionalen, UI- und Validierungstests, manuell in der Live-Umgebung durchgeführt und in einem Fehlerprotokoll dokumentiert</li>
-      <li>Einführungskonzept: Software as a Service mit Single Sign-on, Anbindung an Finanz- und Personalsysteme, Pilotphase mit Parallelbetrieb, stufenweiser Rollout und Change Management</li>
-    </ul>
-
-    <h4>Ergebnis</h4>
-    <p>Übergabe mit Abschlusspräsentation im Februar 2026. Das Modul habe ich mit 1,0 abgeschlossen.</p>
-
-    <ul class="tags"><li>Projektmanagement</li><li>Gantt</li><li>Aufwandsschätzung</li><li>Nutzwertanalyse</li><li>Investitionsrechnung</li><li>Prototyping</li><li>Vercel</li></ul>
-    <div class="links">
-      <a href="https://travelagent-ai-snowy.vercel.app/" target="_blank" rel="noopener">Prototyp ansehen</a>
+    <p class="gallery-note">Auftragsprozess in BPMN, Anforderungen im Camunda-Formular, UiPath-Bot, der eine Aufgabe in der Camunda-Tasklist selbst erledigt, Materialvergleich mit Score, Prototyp-Schleife im Wertschöpfungsprozess. Zum Vergrößern anklicken.</p>
+            </div></div>
+          </div>
+          <div class="reihe">
+            <h3><button type="button" class="zeile" aria-expanded="false" aria-controls="packtotheroots-6"><span>Technik</span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button></h3>
+            <div class="fach" id="packtotheroots-6"><div class="innen">
+    <ul class="tags"><li>Camunda 7</li><li>BPMN 2.0</li><li>Node.js</li><li>REST-API</li><li>SMTP</li><li>UiPath Studio</li><li>RPA</li><li>Excel</li><li>Python</li></ul>
+            </div></div>
+          </div>
+      </div></div>
     </div>
+    <div class="widget ganz" style="--n:1"><h3>Reklamation mit Bot</h3><ol class="ablauf" aria-label="Ablauf"><li><i aria-hidden="true"></i></li><li><b>Ticket erfassen</b></li><li><b>Bot bucht Transport</b></li><li><i aria-hidden="true"></i></li></ol><p>Der UiPath-Bot füllt die Camunda-Aufgabe selbst aus und schließt sie ab.</p></div>
+    <div class="widget" style="--n:2"><div class="gross">1,7</div><p>Note in Modellierung von Anwendungs&shy;systemen</p></div>
+    <div class="widget" style="--n:3"><h3>Mein Teil</h3><p>Zwei Node.js-Worker für Camunda, der UiPath-Bot und die Dokumentation aller 12 User Tasks.</p></div>
+    </div>
+    <div class="platz" data-objekt="paket" aria-hidden="true"></div>
+  </section>
   </div>
-</dialog>
 
-<dialog class="detail" id="dathedungeon" aria-labelledby="dathe-title">
+  <section class="projekt zertifikate" id="zertifikate" aria-labelledby="zert-titel">
+    <div class="stapel">
+      <h2 class="bereich" id="zert-titel">Abzeichen und Zertifikate</h2>
+      <a class="widget" href="https://academy.claude.com/verify/0300bf1ab2e7ac4959012af6879f69b0" target="_blank" rel="noopener"><div><h3>Claude Code in Action</h3><p>Claude Academy (Anthropic), September&nbsp;2026</p></div><span class="oeffnen">Abzeichen prüfen</span></a>
+      <a class="widget" style="--n:1" href="https://academy.claude.com/verify/a51023161fd778ae896fe32622bc1d9b" target="_blank" rel="noopener"><div><h3>AI Fluency for Students</h3><p>Claude Academy (Anthropic), September&nbsp;2026</p></div><span class="oeffnen">Abzeichen prüfen</span></a>
+      <a class="widget" style="--n:2" href="zertifikate/datacamp-introduction-to-r.pdf" target="_blank" rel="noopener"><div><h3>Introduction to R</h3><p>DataCamp, April 2026, 4 Stunden</p></div><span class="oeffnen">Zertifikat ansehen</span></a>
+    </div>
+    <div class="platz" data-objekt="medaille" aria-hidden="true"></div>
+  </section>
+
+  <section class="kontakt" id="kontakt" aria-labelledby="kontakt-titel">
+    <div class="platz" data-objekt="brief" aria-hidden="true"></div>
+    <h2 class="bereich" id="kontakt-titel">Ich suche ein Pflichtpraktikum ab Januar 2027</h2>
+    <p>Schreib mir an quanganhtran6034@gmail.com, ich freue mich über jede Nachricht.</p>
+    <div class="kontakte">
+      <a class="knopf voll" href="mailto:quanganhtran6034@gmail.com?subject=Pflichtpraktikum">E-Mail schreiben</a>
+      <a class="knopf" href="https://github.com/quangoat">GitHub</a>
+      <a class="knopf" href="https://www.linkedin.com/in/quang-anh-tran-645819397">LinkedIn</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Stand: Dezember&nbsp;2026</footer>
+
+<!-- Großansicht für die Bilder -->
+<dialog class="gross-bild" aria-label="Bild in groß">
   <button class="close" type="button" aria-label="Schließen">×</button>
-  <div class="detail-body">
-    <p class="meta">11. Klasse, Schulprojekt am Dathe-Gymnasium, Team aus 7 Personen</p>
-    <h2 id="dathe-title">DatheDungeon: Dungeon Crawler in Java</h2>
-    <p class="lead">Ein 2D-Dungeon-Crawler, dessen Schauplatz unsere eigene Schule ist. Flure und Klassenräume sind dem Dathe-Gymnasium nachempfunden.</p>
-    <a class="play" href="dathedungeon/">Im Browser spielen</a>
-
-    <div class="gallery">
-      <a href="img/dathedungeon-kampf.webp" target="_blank" rel="noopener"><img src="img/dathedungeon-kampf.webp" width="1376" height="640" loading="lazy" alt="Kampf gegen Monster im Geografieraum"></a>
-      <a href="img/dathedungeon-dialog.webp" target="_blank" rel="noopener"><img src="img/dathedungeon-dialog.webp" width="1376" height="640" loading="lazy" alt="Gespräch mit einem Lehrer auf dem Schulflur"></a>
-      <a href="img/dathedungeon-start.webp" target="_blank" rel="noopener"><img src="img/dathedungeon-start.webp" width="1376" height="640" loading="lazy" alt="Startbildschirm von DatheDungeon"></a>
-    </div>
-    <p class="gallery-note">Kampf im Geografieraum, Gespräch mit einem Lehrer, Startbildschirm. Zum Vergrößern anklicken.</p>
-
-    <h4>Die Story</h4>
-    <p>Die Schule ist voller Monster, die durch ein Ritual entstanden sind. Raum für Raum muss man sie vertreiben, um das Ritual zu brechen. Wer es schafft, bekommt seinen Abschluss. Wer verliert, liest: „NO ALLGEMEINE HOCHSCHULREIFE FOR YOU IN THIS LIFE.“</p>
-
-    <h4>Gameplay</h4>
-    <ul class="points">
-      <li>17 Räume, die nacheinander freigespielt werden</li>
-      <li>Zu Beginn erklärt ein Lehrer die Steuerung, an einer Trainingspuppe übt man den Angriff</li>
-      <li>Türen öffnen sich nur mit Schlüssel, beim Betreten eines Raums erscheinen die Monster</li>
-      <li>Gegenstände wie Stiefel machen schneller, Herzen zeigen das Leben an</li>
-      <li>Intro- und Outro-Animation, Musik und Soundeffekte</li>
-    </ul>
-
-    <h4>Mein Beitrag</h4>
-    <ul class="points">
-      <li><strong>Spiellogik:</strong> wie sich Spielfigur, Monster und Räume verhalten</li>
-      <li><strong>Gameplay-Design:</strong> Ablauf, Schwierigkeit und Fortschritt durch die Räume</li>
-      <li><strong>Character Design:</strong> Gestaltung der Spielfiguren</li>
-    </ul>
-
-    <h4>Umsetzung</h4>
-    <p>Java mit Swing, eigener Game Loop mit 60 Bildern pro Sekunde, eine Kachelkarte mit 76 × 61 Feldern, Kollisionserkennung, Sprite-Animationen und Spielzustände wie Titelbildschirm, Dialog, Pause und Game Over.</p>
-
-    <ul class="tags"><li>Java</li><li>Java Swing</li><li>2D-Grafik</li><li>Pixel Art</li><li>Teamarbeit</li></ul>
-    <div class="links">
-      <a href="dathedungeon/">Im Browser spielen</a>
-      <a href="dathedungeon/DatheDungeon.jar" download>Download als .jar (Java 8 oder neuer)</a>
-    </div>
-  </div>
+  <button class="blaettern zurueck" type="button" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="blaettern vor" type="button" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
 </dialog>
 
+<script src="js/klappen.js"></script>
 <script>
 (function () {
-  function target() {
-    var id = decodeURIComponent(location.hash.slice(1));
-    var alias = { camunda: 'packtotheroots', uipath: 'packtotheroots' };
-    if (alias[id]) id = alias[id];
-    var el = id ? document.getElementById(id) : null;
-    return el && el.tagName === 'DIALOG' ? el : null;
-  }
-  function sync() {
-    var d = target();
-    document.querySelectorAll('dialog.detail[open]').forEach(function (o) { if (o !== d) o.close(); });
-    if (d && !d.open) {
-      d.showModal();
-      d.scrollTop = 0;
-      document.body.classList.add('locked');
-    }
-  }
-  document.querySelectorAll('dialog.detail').forEach(function (d) {
-    d.querySelector('.close').addEventListener('click', function () { d.close(); });
-    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
-    d.addEventListener('close', function () {
-      document.body.classList.remove('locked');
-      if (target() === d) history.replaceState(null, '', location.pathname + location.search);
-    });
-  });
-  window.addEventListener('hashchange', sync);
-  sync();
+  var w = document.querySelectorAll('.widget');
+  if (!('IntersectionObserver' in window)) { w.forEach(function (e) { e.classList.add('auf'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('auf'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  w.forEach(function (e) { io.observe(e); });
 })();
+</script>
+<script type="module">
+  // Ohne WebGL bleibt die Seite einfach blau, der Inhalt ist trotzdem vollständig da
+  import('./js/objekte.js').then(({ starte }) => { starte(document.getElementById('objekte')); document.documentElement.classList.add('bereit'); }).catch(() => {});
 </script>
 
 </body>
