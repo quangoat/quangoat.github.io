@@ -1,6 +1,6 @@
 # Projektportfolio Quang Anh Tran
 
-Ausgewählte Projekte aus meinem Studium der Wirtschaftsinformatik an der HTW Berlin.
+Vier Projekte aus meiner Schulzeit und meinem Studium der Wirtschaftsinformatik an der HTW Berlin.
 
 Live: https://quangoat.github.io
 
