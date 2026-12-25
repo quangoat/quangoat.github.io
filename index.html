@@ -92,8 +92,6 @@ a.widget:hover .oeffnen { text-decoration-color: currentColor; }
 .widget.tun { background: var(--akzent); color: #2c1209; }
 .widget.tun h3 { color: #1f0d06; font-size: 20px; }
 .widget.tun:hover { background: var(--akzent-hell); }
-.balken { height: 14px; margin: 16px 0 10px; border-radius: 7px; background: var(--linie); overflow: hidden; }
-.balken i { display: block; height: 100%; width: 93.9%; background: var(--ton); }
 .verweise { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; }
 .verweise a { padding: 8px 0; font-weight: 600; color: var(--tinte); }
 
@@ -229,13 +227,12 @@ dialog.gross-bild::backdrop { background: rgba(20, 28, 30, .86); }
 
   .gallery a { overflow: hidden; } .gallery img { transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
   .haupt .collage img { transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
-  .balken i { transform: scaleX(0); transform-origin: left; } .auf .balken i { transform: none; transition: transform 1.3s cubic-bezier(.2, .8, .2, 1) .5s; }
   .ablauf { position: relative; } .ablauf::after { content: ""; position: absolute; left: 3px; top: calc(50% - 7px); width: 14px; height: 14px; border-radius: 50%; background: var(--akzent); opacity: 0; }
   .auf .ablauf::after { animation: marke 2.6s cubic-bezier(.5, 0, .5, 1) .8s; } .widget:hover .ablauf::after { animation: marke 2.6s cubic-bezier(.5, 0, .5, 1) infinite; }
   @keyframes marke { 0% { left: 3px; opacity: 0; } 8%, 88% { opacity: 1; } 100% { left: calc(100% - 17px); opacity: 0; } }
   dialog.gross-bild[open]::backdrop { animation: blende .3s; } @keyframes blende { from { opacity: 0; } }
 }
-@media (prefers-reduced-motion: no-preference) and (scripting: none) { .widget { opacity: 1; } .balken i { transform: none; } }
+@media (prefers-reduced-motion: no-preference) and (scripting: none) { .widget { opacity: 1; } }
 
 @media (max-width: 899.98px) {
   .projekt, .projekt:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); padding-block: 4vh; }
@@ -406,7 +403,7 @@ dialog.gross-bild::backdrop { background: rgba(20, 28, 30, .86); }
     <ul class="points">
       <li><strong>Make or Buy:</strong> Standardsoftware statt Eigenentwicklung, weil die Zeit knapp war und fertige Lösungen das Reisekostenrecht schon abbilden</li>
       <li><strong>Zeitplan und Projektstrukturplan:</strong> vier Monate, fünf Teilbereiche von Organisation bis Qualitätssicherung</li>
-      <li><strong>Aufwandsschätzung:</strong> drei Szenarien in Personentagen, im realistischen Fall rund 108.000 Euro bei einem Budget von 115.000 Euro</li>
+      <li><strong>Aufwandsschätzung:</strong> drei Szenarien in Personentagen</li>
       <li><strong>Anbieterauswahl:</strong> Nutzwertanalyse und Investitionsrechnung über fünf Jahre für die fünf besten Anbieter, am Ende die Empfehlung für Navan</li>
     </ul>
             </div></div>
@@ -455,9 +452,8 @@ dialog.gross-bild::backdrop { background: rgba(20, 28, 30, .86); }
           </div>
       </div></div>
     </div>
-    <div class="widget" style="--n:1"><div class="gross">1,0</div><p>Note in Grundlagen Projektmanagement</p></div>
-    <div class="widget" style="--n:2"><h3>108.000 von 115.000 Euro</h3><div class="balken" aria-hidden="true"><i></i></div><p>Unsere Schätzung im realistischen Fall, gemessen am Budget</p></div>
-    <a class="widget tun ganz" style="--n:3" href="https://travelagent-ai-snowy.vercel.app/" target="_blank" rel="noopener"><h3>Prototyp ansehen</h3><p>Dienstreise suchen, buchen und abrechnen, zum Durchklicken.</p></a>
+    <div class="widget" style="--n:1"><div class="gross">1,0</div><p>Note in Grundlagen Projekt&shy;management</p></div>
+    <a class="widget tun" style="--n:2" href="https://travelagent-ai-snowy.vercel.app/" target="_blank" rel="noopener"><h3>Prototyp ansehen</h3><p>Dienstreise suchen, buchen und abrechnen, zum Durchklicken.</p></a>
     </div>
     <div class="platz" data-objekt="flieger" aria-hidden="true"></div>
   </section>
